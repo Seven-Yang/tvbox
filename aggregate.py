@@ -2,13 +2,8 @@ import json, re, sys, urllib.request
 
 SOURCES = [
     ("肥猫", "http://xn--z7x900a.net/tv"),
-    ("饭太硬", "http://www.xn--sss604efuw.net/tv"),
     ("王二小", "https://d.kstore.dev/download/9280/wex.json"),
     ("老刘备", "https://raw.liucn.cc/box/m.json"),
-    ("小盒子4K", "http://xhztv.top/4k.json"),
-    ("小盒子单仓", "http://xhztv.top/xhz"),
-    ("嗷呜", "https://9763.kstore.vip/aowu.json"),
-    ("Easy", "https://15318.kstore.space/easytv.jpg"),
 ]
 
 def fetch(url):
@@ -17,7 +12,6 @@ def fetch(url):
         return r.read()
 
 def extract_json(raw):
-    # strip JPEG wrapper / leading comments: find first { that parses
     text = raw.decode("utf-8", "ignore")
     text = re.sub(r"(?m)^\s*//[^\n]*$", "", text)
     text = re.sub(r",\s*([}\]])", r"\1", text)
